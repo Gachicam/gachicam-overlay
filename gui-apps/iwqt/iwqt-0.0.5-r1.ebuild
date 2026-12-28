@@ -21,3 +21,12 @@ DEPEND="
 RDEPEND="
 	net-wireless/iwd
 "
+
+src_prepare() {
+	default
+
+	sed -i \
+		-e "s|Version=.*|Version=1.5|g" iwqt.desktop \
+		-e "s|/usr/local|${EPREFIX}/usr|g" iwqt.desktop \
+		|| die "Sed failed!"
+}
